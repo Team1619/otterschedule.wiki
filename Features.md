@@ -44,9 +44,12 @@ One week at a time, on a phone or a laptop.
 - Each day lists its shifts with times and meals. Days with no shifts because of a
   competition say so by name.
 - **Sign up** takes one tap. Someone on two or more subteams picks which one the signup is
-  under; one signup per shift.
+  under; one signup per shift. The picker starts on the subteam they already use for that
+  weekly shift in other weeks (Tuesday evenings with Drive Team, say), else their primary
+  one. **Change subteam**, under More, moves a signup later.
 - Each shift shows a plain count: members see how many from their subteam are signed up,
-  mentors see their subteam's mentors and the team's.
+  mentors see their subteam's mentors and the team's. Someone on several subteams sees the
+  count for each of them, so they can pick where they are needed.
 - **At cap:** when a subteam already has its maximum of members on a shift, its members see
   "At cap" and are asked to confirm before signing up anyway.
 - **Drop** a shift. Through the signup deadline it is a draft: no reason, nobody notified.
