@@ -78,9 +78,10 @@ For testing on a laptop, register a second client with the redirect URI
 
 ## Admins
 
-Admins run the app itself. Any kind of person can be one, such as a parent volunteer who
-runs the server. Being an admin shows nobody's signups, reasons or emails; those still follow
-the person's other roles. Admin has four screens:
+Admins run the app and may see and do everything: every page, everyone's reasons, notes and
+emails, and every planner screen and action, as well as Admin's four screens. Any person can
+be one alongside their other roles: a mentor who is also a planner, or a parent volunteer who
+runs the server. Nobody can make themselves an admin.
 
 - **Team:** number, name, brand color and logo (below).
 - **Notifications:** the planners' Slack webhook (write-only, with a test message) and Slack
@@ -90,7 +91,7 @@ the person's other roles. Admin has four screens:
 
 On a new install, put your own team email in `ADMIN_EMAILS` and restart the app. People named
 there are always admins. After that, add admins in the app, or with the roster CSV's
-optional `admin` column.
+optional `admin` column. If every admin account is lost, see [[Recovering admin access]].
 
 ## Team settings
 

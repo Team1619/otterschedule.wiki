@@ -14,12 +14,28 @@ count as mentors. On top of that, a person can be:
 - a subteam's **lead** or **assistant lead** (members) or **lead mentor** (mentors);
 - a **planner** (mentors only), who runs the season and can edit anyone's signups;
 - a **meal coordinator**, who sees meal headcounts;
-- an **admin** (anyone), who runs the app: team settings, notifications and admins. It shows
-  them nobody's data.
+- an **admin** (anyone), who sees and does everything: every page and all data, every
+  planner screen, and the Admin screens.
 
-People come from a roster CSV that planners import. Nobody registers, and there are no
-passwords: people sign in with their team account through Google or any OpenID Connect
-provider an admin has set up, and only active roster members get in.
+A person holds several of these at once, and any of them can also be an **admin**.
+
+There are no passwords: people sign in with their team account through Google or any
+OpenID Connect provider an admin has set up. People come onto the team two ways:
+
+- **The roster CSV**, which planners import: everyone in it is in.
+- **Signing in with a team email.** Someone not on the roster joins waiting for approval.
+
+## Onboarding and requests
+
+On first sign-in everyone sets themselves up: name, pronouns, picture, whether they are a
+member, mentor or volunteer, their subteams, and any lead role they hold. The kind and lead
+role are requests: a planner or admin approves them on **Planner → Requests**. Someone new
+waits on a "thanks, a planner will let you in" screen until then, and planners get a Slack
+note. Nobody can pick planner, meal coordinator or admin.
+
+Later, people ask for another kind or lead role from Settings. On Requests, planners let new
+people in (choosing their kind, with or without the lead role they asked for), turn them
+away, or approve or decline each change. Approve a mentor only after FIRST screening.
 
 ## Season calendar
 

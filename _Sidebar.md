@@ -4,6 +4,7 @@
 - [[Features]]
 - [[Configuration]]
 - [[Deployment]]
+- [[Recovering admin access]]
 
 **In the repository**
 
