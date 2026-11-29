@@ -7,7 +7,7 @@ listens on `127.0.0.1:3000` on the server, and the database is not published at 
 
 | Item | Where it goes |
 | --- | --- |
-| Google OAuth client (web), redirect URI `https://schedule.example.org/api/auth/callback/google`, scopes openid, email, profile | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` in `.env` |
+| A sign-in provider: a Google OAuth client, or an OpenID Connect app (Microsoft Entra ID, Okta, …) | Admin → Sign-in; or Google in `.env` (`GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`) to sign in the first time |
 | Reverse proxy or tunnel: `schedule.example.org` → `http://localhost:3000`, passing the public Host header through | proxy or tunnel config on the server |
 | Your own team email, so you can open Admin | `ADMIN_EMAILS` in `.env` |
 | Slack incoming webhook for the planners' channel (optional) | entered in the app: Admin → Notifications |

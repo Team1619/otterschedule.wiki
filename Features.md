@@ -18,8 +18,8 @@ count as mentors. On top of that, a person can be:
   them nobody's data.
 
 People come from a roster CSV that planners import. Nobody registers, and there are no
-passwords: people sign in with their team Google account, and only active roster members get
-in.
+passwords: people sign in with their team account through Google or any OpenID Connect
+provider an admin has set up, and only active roster members get in.
 
 ## Season calendar
 
@@ -151,6 +151,8 @@ of other people or reasons.
   page, at the top of every page and in the browser tab.
 - **Notifications:** the planners' Slack webhook, with a test message, and Slack reminders on
   or off.
+- **Sign-in:** the providers on the sign-in page (Google, or any OpenID Connect provider such
+  as Microsoft Entra ID), with each button's label, icon, style and order.
 - **Admins:** add someone by name, or remove an admin. Nobody removes themselves.
 
 ## Slack

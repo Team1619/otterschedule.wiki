@@ -3,6 +3,7 @@ An OtterSchedule instance serves one team. It is set up in five places:
 | What | Where | Who changes it |
 | --- | --- | --- |
 | Sign-in domain, secrets, the first admins | `.env` next to `compose.yaml` | whoever runs the server |
+| Sign-in providers and their buttons | Admin → Sign-in | admins |
 | Team number, name and brand color; the planners' Slack webhook; reminders on or off; who is an admin | Admin in the app; `.env` gives the starting values | admins |
 | The season: dates, rules, subteams, shift templates, special dates | a season config file, loaded once with `setup-season`, then edited in the app | planners |
 | People, their subteams and roles | the roster CSV: first import on the command line, later ones in the app | planners |
@@ -19,8 +20,9 @@ Development reads `.env` in the checkout; start from `.env.example`.
 | `POSTGRES_PASSWORD` | yes | `openssl rand -base64 32` |
 | `BETTER_AUTH_URL` | yes | The public address, e.g. `https://schedule.example.org` |
 | `BETTER_AUTH_SECRET` | yes | `openssl rand -base64 32`. Changing it signs everyone out |
-| `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | for sign-in | Google sign-in is off until both are set (see below) |
-| `ROSTER_EMAIL_DOMAIN` | yes | Your Google Workspace domain, e.g. `example.org`. Roster emails must be on it |
+| `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | no | Google sign-in from the server, until an admin sets up sign-in in the app (see below) |
+| `OIDC_ID`, `OIDC_LABEL`, `OIDC_CLIENT_ID`, `OIDC_CLIENT_SECRET`, `OIDC_DISCOVERY_URL`, `OIDC_TRUST_EMAILS` | no | One OpenID Connect provider from the server, for teams without Google, the same way (see below) |
+| `ROSTER_EMAIL_DOMAIN` | yes | Your team's email domain, e.g. `example.org`. Roster emails must be on it, and only verified addresses on it sign in |
 | `ADMIN_EMAILS` | for the first admin | Comma-separated emails of people who are always admins. Set at least one on a new install; the app cannot remove them |
 | `SLACK_WEBHOOK_PLANNERS` | no | Incoming webhook for the planners' channel, until an admin sets one on Admin → Notifications. Blank turns planner alerts off |
 | `REMINDERS` | no | `off` stops the Slack reminders whatever Admin → Notifications says. Any other value, or none, lets admins turn them on or off |
@@ -29,32 +31,61 @@ Development reads `.env` in the checkout; start from `.env.example`.
 | `DATABASE_URL` | dev only | Set by `compose.yaml` in production. In development it points at the Compose database on `localhost:5433` |
 | `COMPOSE_FILE` | dev only | `.env.example` sets it to `compose.dev.yaml`, so plain `docker compose` runs the dev stack |
 
-## Google sign-in
+## Sign-in
 
-People sign in with their Google Workspace account. Only addresses on `ROSTER_EMAIL_DOMAIN`
-that belong to an active person on the roster get in; anyone else is told to ask a planner.
+People sign in with their team account, through Google or any OpenID Connect provider
+(Microsoft Entra ID, Okta, Keycloak, Authentik and others). No passwords. Whatever the
+provider, only verified addresses on `ROSTER_EMAIL_DOMAIN` that belong to an active person on
+the roster get in; anyone else is told to ask a planner.
+
+Admins set providers up on **Admin → Sign-in**: the button's label, icon and style, the order
+of the buttons, and whether each shows. Each provider shows its callback URL to register with
+the provider, `https://schedule.example.org/api/auth/callback/<ID>`. Changes apply at once.
+Client secrets are encrypted with `BETTER_AUTH_SECRET`; if that changes, enter them again.
+
+**Google:**
 
 1. In the [Google Cloud console](https://console.cloud.google.com/), create a project (or use
    your team's), then configure the OAuth consent screen. "Internal" limits it to your
    Workspace domain, which is what you want.
-2. Create an OAuth client ID of type **Web application**.
-3. Add the authorized redirect URI `https://schedule.example.org/api/auth/callback/google`,
-   with your own hostname.
-4. Put the client ID and secret in `.env` as `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET`,
-   then restart the app (`docker compose up -d`).
+2. Create an OAuth client ID of type **Web application**, with the authorized redirect URI
+   `https://schedule.example.org/api/auth/callback/google` (your own hostname).
+3. On Admin → Sign-in, add Google with the client ID and secret.
 
-The app asks only for `openid`, `email` and `profile`. For testing Google sign-in on a laptop,
-make a second client with the redirect URI `http://localhost:3000/api/auth/callback/google`.
+**The first sign-in.** On a new install nobody can sign in until there is a provider, so put
+one in `.env` and run `docker compose up -d`: Google with `GOOGLE_CLIENT_ID` and
+`GOOGLE_CLIENT_SECRET`, or one OpenID Connect provider with `OIDC_ID` (its callback is
+`…/api/auth/callback/<OIDC_ID>`), `OIDC_LABEL`, `OIDC_CLIENT_ID`, `OIDC_CLIENT_SECRET`,
+`OIDC_DISCOVERY_URL` and, for Entra ID, `OIDC_TRUST_EMAILS=true`. Once you are in as an
+admin, a provider saved on Admin → Sign-in (Google, or the same ID) replaces the one from
+`.env`.
+
+**OpenID Connect** (Microsoft Entra ID as the example):
+
+1. Register an application in your identity provider, of type web, with the redirect URI
+   `https://schedule.example.org/api/auth/callback/<ID>`, where `<ID>` is a short name you
+   choose, such as `microsoft`. Create a client secret.
+2. On Admin → Sign-in, add an OpenID Connect provider with that ID, the client ID and secret,
+   and the provider's discovery URL (for Entra ID,
+   `https://login.microsoftonline.com/<tenant>/v2.0/.well-known/openid-configuration`). The
+   scopes must include `openid` and `email`.
+3. Some providers, Entra ID among them, never say an address is verified. For those, tick
+   "Trust this provider's email addresses"; the domain and roster checks still apply.
+4. Use "Check the discovery URL" to see that the app can reach it.
+
+For testing on a laptop, register a second client with the redirect URI
+`http://localhost:3000/api/auth/callback/<ID>`.
 
 ## Admins
 
 Admins run the app itself. Any kind of person can be one, such as a parent volunteer who
 runs the server. Being an admin shows nobody's signups, reasons or emails; those still follow
-the person's other roles. Admin has three screens:
+the person's other roles. Admin has four screens:
 
 - **Team:** number, name, brand color and logo (below).
 - **Notifications:** the planners' Slack webhook (write-only, with a test message) and Slack
   reminders on or off.
+- **Sign-in:** the sign-in providers and their buttons (above).
 - **Admins:** who is an admin. Search by name to add someone; remove anyone but yourself.
 
 On a new install, put your own team email in `ADMIN_EMAILS` and restart the app. People named

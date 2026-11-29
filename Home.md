@@ -3,7 +3,7 @@ OtterSchedule is build-season shift scheduling for FIRST Robotics Competition te
 ## For teams running OtterSchedule
 
 - [[Features]]: what each screen does, for members, mentors, leads and planners
-- [[Configuration]]: environment variables, Google sign-in, team settings, the season file, the roster CSV, Slack
+- [[Configuration]]: environment variables, admins, sign-in providers, team settings and logo, the season file, the roster CSV, Slack
 - [[Deployment]]: installing on a server, the reverse proxy or tunnel, backups, restore, updates
 
 ## For developers
