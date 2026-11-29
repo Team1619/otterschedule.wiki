@@ -66,6 +66,20 @@ shifts you come to every week, pick a subteam for each, preview, then add. The p
 the dates it skips (full days, which you add by hand) and the weeks that will still break a
 weekly rule. It only adds, never drops, and running it twice adds nothing new.
 
+## Settings
+
+From the account menu, at the top right of every page, along with the theme and Sign out:
+
+- **Profile:** a preferred name (blank uses the roster's), pronouns, and a picture. The
+  picture comes from the sign-in provider (Google) when there is one, and can be replaced or
+  removed; a removed picture is not brought back. Pictures and pronouns show next to names in
+  the app, only to people signed in.
+- **Subteams:** members and mentors pick their primary subteam and any others they are on.
+  Upcoming signups under a subteam they leave move to their primary one. Someone who leads a
+  subteam stays on it.
+- **Appearance:** light, dark or the device's setting.
+- **On the roster:** the official name, email and roles, to check; a planner fixes mistakes.
+
 ## Home
 
 A greeting, the person's roles and subteams, and their shifts for the next seven days. With

@@ -231,6 +231,11 @@ shows the changes before saving. Either way:
   20%) needs confirming: a tick box in the app, `--allow-large` on the command line.
 - Someone who becomes a volunteer loses their upcoming signups. Someone moved to another
   subteam keeps theirs, under the new subteam.
+- The `name` column is the roster name. Someone who set a preferred name in Settings keeps
+  it; the roster name still updates.
+- Someone who set their own subteams in Settings keeps them, and the import leaves their
+  subteams and lead role alone, until a planner clicks "Use the roster's subteams" on their
+  page (or they become a volunteer).
 
 The CSV is real member data. Delete it from the server after importing.
 
