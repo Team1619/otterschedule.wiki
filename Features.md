@@ -13,7 +13,9 @@ count as mentors. On top of that, a person can be:
 - on one primary subteam and any number of secondary ones;
 - a subteam's **lead** or **assistant lead** (members) or **lead mentor** (mentors);
 - a **planner** (mentors only), who runs the season and can edit anyone's signups;
-- a **meal coordinator**, who sees meal headcounts.
+- a **meal coordinator**, who sees meal headcounts;
+- an **admin** (anyone), who runs the app: team settings, notifications and admins. It shows
+  them nobody's data.
 
 People come from a roster CSV that planners import. Nobody registers, and there are no
 passwords: people sign in with their team Google account, and only active roster members get
@@ -130,11 +132,17 @@ of other people or reasons.
   saving anyway is recorded with the planner's name.
 - **Roster import:** upload or paste the CSV, see every bad line and a preview of the
   changes, then apply. People left out are deactivated, never deleted.
-- **Team:** number, name and brand color. The color generates the app's whole color scheme.
 - **Season settings:** name, dates, signup deadline, rule thresholds and reminder times.
 - **Shift templates, Special dates, Calendar changes** and single-shift editing, as above.
 - **Subteams:** each subteam's Slack webhook (with a test message) and member targets per
   shift: minimum, goal, optimal and cap.
+
+## Admin
+
+- **Team:** number, name and brand color. The color generates the app's whole color scheme.
+- **Notifications:** the planners' Slack webhook, with a test message, and Slack reminders on
+  or off.
+- **Admins:** add someone by name, or remove an admin. Nobody removes themselves.
 
 ## Slack
 

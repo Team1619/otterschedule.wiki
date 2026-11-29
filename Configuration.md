@@ -1,9 +1,9 @@
-An OtterSchedule instance serves one team. It is set up in four places:
+An OtterSchedule instance serves one team. It is set up in five places:
 
 | What | Where | Who changes it |
 | --- | --- | --- |
-| Sign-in domain, secrets, the planners' Slack webhook | `.env` next to `compose.yaml` | the server admin |
-| Team number, name and brand color | Planner → Team in the app; `TEAM_*` in `.env` are the starting values | planners |
+| Sign-in domain, secrets, the first admins | `.env` next to `compose.yaml` | whoever runs the server |
+| Team number, name and brand color; the planners' Slack webhook; reminders on or off; who is an admin | Admin in the app; `.env` gives the starting values | admins |
 | The season: dates, rules, subteams, shift templates, special dates | a season config file, loaded once with `setup-season`, then edited in the app | planners |
 | People, their subteams and roles | the roster CSV: first import on the command line, later ones in the app | planners |
 
@@ -21,9 +21,10 @@ Development reads `.env` in the checkout; start from `.env.example`.
 | `BETTER_AUTH_SECRET` | yes | `openssl rand -base64 32`. Changing it signs everyone out |
 | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | for sign-in | Google sign-in is off until both are set (see below) |
 | `ROSTER_EMAIL_DOMAIN` | yes | Your Google Workspace domain, e.g. `example.org`. Roster emails must be on it |
-| `SLACK_WEBHOOK_PLANNERS` | no | Incoming webhook for the planners' channel. Blank turns planner alerts off |
-| `REMINDERS` | no | `off` stops the Slack reminders. Any other value, or none, leaves them on |
-| `TEAM_NUMBER`, `TEAM_NAME`, `TEAM_COLOR` | no | Starting values for Planner → Team. The number is optional; the color is `#rrggbb` |
+| `ADMIN_EMAILS` | for the first admin | Comma-separated emails of people who are always admins. Set at least one on a new install; the app cannot remove them |
+| `SLACK_WEBHOOK_PLANNERS` | no | Incoming webhook for the planners' channel, until an admin sets one on Admin → Notifications. Blank turns planner alerts off |
+| `REMINDERS` | no | `off` stops the Slack reminders whatever Admin → Notifications says. Any other value, or none, lets admins turn them on or off |
+| `TEAM_NUMBER`, `TEAM_NAME`, `TEAM_COLOR` | no | Starting values for Admin → Team. The number is optional; the color is `#rrggbb` |
 | `DEV_LOGIN` | dev only | `true` shows the "pick a fake user" buttons. `compose.yaml` never passes it to the app, and a server that gets it with `NODE_ENV=production` exits at startup |
 | `DATABASE_URL` | dev only | Set by `compose.yaml` in production. In development it points at the Compose database on `localhost:5433` |
 | `COMPOSE_FILE` | dev only | `.env.example` sets it to `compose.dev.yaml`, so plain `docker compose` runs the dev stack |
@@ -45,15 +46,30 @@ that belong to an active person on the roster get in; anyone else is told to ask
 The app asks only for `openid`, `email` and `profile`. For testing Google sign-in on a laptop,
 make a second client with the redirect URI `http://localhost:3000/api/auth/callback/google`.
 
+## Admins
+
+Admins run the app itself. Any kind of person can be one, such as a parent volunteer who
+runs the server. Being an admin shows nobody's signups, reasons or emails; those still follow
+the person's other roles. Admin has three screens:
+
+- **Team:** number, name and brand color (below).
+- **Notifications:** the planners' Slack webhook (write-only, with a test message) and Slack
+  reminders on or off.
+- **Admins:** who is an admin. Search by name to add someone; remove anyone but yourself.
+
+On a new install, put your own team email in `ADMIN_EMAILS` and restart the app. People named
+there are always admins. After that, add admins in the app, or with the roster CSV's
+optional `admin` column.
+
 ## Team settings
 
-Planner → Team holds the team number (optional), the team name and the brand color. The team
+Admin → Team holds the team number (optional), the team name and the brand color. The team
 is named "Team 1619" where it has a number, otherwise by its name, in the top bar, the
 sign-in page, page titles and calendar feeds. The brand color seeds
 the whole Material 3 color scheme, light and dark (see [DESIGN.md](https://github.com/Team1619/otterschedule/blob/main/DESIGN.md)), so pick
 the color your team already uses; the app keeps text readable whatever you choose.
 
-Until a planner saves this page, the app uses `TEAM_NUMBER`, `TEAM_NAME` and `TEAM_COLOR`
+Until an admin saves this page, the app uses `TEAM_NUMBER`, `TEAM_NAME` and `TEAM_COLOR`
 from `.env`. With neither, the name is "Our team" and the color is Material 3's baseline
 purple (`#6750A4`).
 
@@ -143,6 +159,8 @@ Jo Parent,jo.parent@example.org,volunteer,,,,,yes
 - `lead_role`, on the primary subteam: `lead`, `assistant lead`, `lead mentor`, or blank.
 - `planner`, `meal_coordinator`: `yes` (or `y`, `true`, `1`, `x`) or blank. Only mentors can
   be planners.
+- `admin` (optional): `yes` or blank, for anyone. Without the column, an import leaves admin
+  rights as they are.
 - Columns can come in any order; header names are not case-sensitive.
 - Subteam names must match the app's (Planner → Subteams).
 
@@ -172,7 +190,8 @@ The CSV is real member data. Delete it from the server after importing.
 
 ## Slack
 
-- **Planners' channel:** `SLACK_WEBHOOK_PLANNERS` in `.env`. Gets an alert when, after the
+- **Planners' channel:** set on Admin → Notifications (until then, `SLACK_WEBHOOK_PLANNERS`
+  in `.env`). Gets an alert when, after the
   signup deadline, a mentor's drop leaves a shift below the mentor minimum, and when an
   in-app roster import leaves upcoming shifts short of mentors.
 - **Each subteam's channel:** an incoming webhook entered on Planner → Subteams, with a

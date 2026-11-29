@@ -9,7 +9,8 @@ listens on `127.0.0.1:3000` on the server, and the database is not published at 
 | --- | --- |
 | Google OAuth client (web), redirect URI `https://schedule.example.org/api/auth/callback/google`, scopes openid, email, profile | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` in `.env` |
 | Reverse proxy or tunnel: `schedule.example.org` → `http://localhost:3000`, passing the public Host header through | proxy or tunnel config on the server |
-| Slack incoming webhook for the planners' channel | `SLACK_WEBHOOK_PLANNERS` in `.env` |
+| Your own team email, so you can open Admin | `ADMIN_EMAILS` in `.env` |
+| Slack incoming webhook for the planners' channel (optional) | entered in the app: Admin → Notifications |
 | Slack incoming webhook for each subteam's channel (optional; without one, that subteam's drop messages go to the planners' channel) | entered in the app: Planner → Subteams |
 | A place for nightly backups (copied off the server) | `BACKUP_DIR` for `scripts/backup.sh` |
 
@@ -147,8 +148,8 @@ that has a webhook: at the season's reminder time (default 6 pm) a set number of
 three) before the signup deadline (how many people whose primary subteam it is, members and
 mentors, have not signed up; no names), and at the same
 time the day before each meeting day (that day's headcounts). Both are on Planner → Season
-settings. Each reminder is recorded when sent, so restarts never repeat one. Set
-`REMINDERS=off` in `.env` to stop them.
+settings. Each reminder is recorded when sent, so restarts never repeat one. Admins turn
+them on or off on Admin → Notifications; `REMINDERS=off` in `.env` stops them regardless.
 
 ## Logs
 
