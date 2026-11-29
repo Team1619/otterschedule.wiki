@@ -146,7 +146,9 @@ of other people or reasons.
 
 ## Admin
 
-- **Team:** number, name and brand color. The color generates the app's whole color scheme.
+- **Team:** number, name, brand color and logo. The color generates the app's whole color
+  scheme; the logo (with an optional dark-mode version and a square icon) shows on the sign-in
+  page, at the top of every page and in the browser tab.
 - **Notifications:** the planners' Slack webhook, with a test message, and Slack reminders on
   or off.
 - **Admins:** add someone by name, or remove an admin. Nobody removes themselves.

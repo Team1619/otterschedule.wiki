@@ -52,7 +52,7 @@ Admins run the app itself. Any kind of person can be one, such as a parent volun
 runs the server. Being an admin shows nobody's signups, reasons or emails; those still follow
 the person's other roles. Admin has three screens:
 
-- **Team:** number, name and brand color (below).
+- **Team:** number, name, brand color and logo (below).
 - **Notifications:** the planners' Slack webhook (write-only, with a test message) and Slack
   reminders on or off.
 - **Admins:** who is an admin. Search by name to add someone; remove anyone but yourself.
@@ -68,6 +68,21 @@ is named "Team 1619" where it has a number, otherwise by its name, in the top ba
 sign-in page, page titles and calendar feeds. The brand color seeds
 the whole Material 3 color scheme, light and dark (see [DESIGN.md](https://github.com/Team1619/otterschedule/blob/main/DESIGN.md)), so pick
 the color your team already uses; the app keeps text readable whatever you choose.
+
+### Logo and icon
+
+Also on Admin → Team, up to three images, each PNG, WebP or SVG, 1 MB at most:
+
+- **Logo:** on the sign-in page and beside the team name at the top of every page.
+- **Dark-mode logo** (optional): shown instead in dark mode, such as a white version of the
+  logo. Without it, the logo shows in both.
+- **Icon** (optional): a square image for the browser tab and phone home screens.
+
+The file's type is checked from its contents. An SVG must be a plain drawing: no scripts,
+event handlers or links to other files. Images are stored in the database, so backups include
+them, and they are public: the sign-in page shows them before anyone signs in. A logo with
+small lettering reads better on the sign-in page than in the 40-pixel top bar; a simpler mark
+or a wide version suits the top bar best.
 
 Until an admin saves this page, the app uses `TEAM_NUMBER`, `TEAM_NAME` and `TEAM_COLOR`
 from `.env`. With neither, the name is "Our team" and the color is Material 3's baseline
