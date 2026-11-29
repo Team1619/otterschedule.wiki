@@ -139,7 +139,8 @@ the active one. Loading a file whose `name` already exists only adds subteams th
 other changes in it are ignored, so make them in the app.
 
 After the first load, planners change the season in the app: Planner → Season settings,
-Shift templates, Special dates and Subteams. Changes to templates and special dates wait on
+Shift templates, Special dates, and Subteams (where they also add, rename and archive
+subteams). Changes to templates and special dates wait on
 Planner → Calendar changes until a planner applies them.
 
 | Field | Meaning |

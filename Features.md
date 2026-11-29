@@ -171,11 +171,18 @@ of other people or reasons.
   changes, then apply. People left out are deactivated, never deleted.
 - **Season settings:** name, dates, signup deadline, rule thresholds and reminder times.
 - **Shift templates, Special dates, Calendar changes** and single-shift editing, as above.
-- **Subteams:** each subteam's Slack webhook (with a test message) and member targets per
-  shift: minimum, goal, optimal and cap.
+- **Subteams:** add, rename and remove subteams; each one's Slack webhook (with a test
+  message) and member targets per shift (minimum, goal, optimal and cap). A subteam nobody
+  used is deleted; one with history is archived: its people leave it, upcoming signups move
+  to their primary subteam, and it can be restored later.
 
 ## Admin
 
+- **People:** everyone in the app, including volunteers, people waiting and people
+  deactivated. Open someone to change anything: names, pronouns, email, picture, member,
+  mentor or volunteer, the planner, meal coordinator and admin roles, subteams and lead
+  roles; deactivate or reactivate them, sign them out everywhere, or turn off their calendar
+  link.
 - **Team:** number, name, brand color and logo. The color generates the app's whole color
   scheme; the logo (with an optional dark-mode version and a square icon) shows on the sign-in
   page, at the top of every page and in the browser tab.
