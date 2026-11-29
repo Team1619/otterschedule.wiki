@@ -109,9 +109,13 @@ For a subteam's leads, its mentors and planners:
 
 ## Meals
 
-For meal coordinators and planners: a table four weeks at a time with each meal's date,
-which meal, the headcount and the split of members and mentors. Each person counts once per
-meal. Counts only; the page never loads names.
+For meal coordinators and planners, four weeks at a time: a card per day with each meal's
+headcount and the split of members and mentors. Each person counts once per meal; the page
+never loads the names of people signed up.
+
+Each meal has a **Provided by** field for who is bringing it, such as a family or a
+restaurant. It is free text, never linked to anyone on the roster, and only shows on this
+page. Leave it blank for "nobody yet".
 
 ## Calendar feeds
 
