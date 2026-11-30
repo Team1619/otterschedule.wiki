@@ -98,9 +98,21 @@ From the account menu, at the top right of every page, along with the theme and 
 
 ## Home
 
-A greeting, the person's roles and subteams, and their shifts for the next seven days. With
-nothing this week it shows the next shift; with no signups at all it shows the signup
-deadline and a button to start.
+What is next for you, and what needs you. Under the greeting: today's date and where the
+season stands (how long until signups close, week n of the season, or that it is over).
+
+- **Up next** (members and mentors): your next shift: day, time, subteam, meals, how many
+  from your subteam are coming and, for mentors and leads, its mentor seats. On the day,
+  "I'm running late" is one tap; "Change or drop" opens that week in Sign up. With no
+  signups yet: the deadline, Sign up and Repeat weekly.
+- **This week:** Monday to Sunday, the days you come in, and whether the week meets your
+  weekly minimum. Before the season, how many shifts you have and which weeks fall short.
+- **Needs attention**, from what each role already sees elsewhere: shifts short of mentors
+  (mentors, leads, planners, admins), members of your subteam who have not signed up
+  (leads and the subteam's mentors), requests waiting and calendar changes not applied
+  (planners, admins), and your own role request.
+- **Next meals** (meal coordinators): the next meals' headcounts and who is providing them.
+- **Calendar link for parents** (members).
 
 ## Calendar
 
