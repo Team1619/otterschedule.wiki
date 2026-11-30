@@ -92,7 +92,7 @@ runs the server. Nobody can make themselves an admin.
 - **Admins:** who is an admin. Search by name to add someone; remove anyone but yourself.
 
 On a new install, put your own team email in `ADMIN_EMAILS` and restart the app. People named
-there are always admins. After that, add admins in the app, or with the roster CSV's
+there are always admins and never wait for approval. After that, add admins in the app, or with the roster CSV's
 optional `admin` column. If every admin account is lost, see [[Recovering admin access]].
 
 ## Team settings

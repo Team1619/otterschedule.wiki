@@ -23,7 +23,9 @@ There are no passwords: people sign in with their team account through Google or
 OpenID Connect provider an admin has set up. People come onto the team two ways:
 
 - **The roster CSV**, which planners import: everyone in it is in.
-- **Signing in with a team email.** Someone not on the roster joins waiting for approval.
+- **Signing in with a team email.** Someone not on the roster joins waiting for approval,
+  unless an admin has turned on open joining (Admin → Sign-in): then they get straight in as
+  a member. People in `ADMIN_EMAILS` never wait.
 
 ## Onboarding and requests
 
@@ -31,7 +33,9 @@ On first sign-in everyone sets themselves up: name, pronouns, picture, whether t
 member, mentor or volunteer, their subteams, and any lead role they hold. The kind and lead
 role are requests: a planner or admin approves them on **Planner → Requests**. Someone new
 waits on a "thanks, a planner will let you in" screen until then, and planners get a Slack
-note. Nobody can pick planner, meal coordinator or admin.
+note. With open joining on, a new person gets in as a member right after onboarding; asking
+to be a mentor or a lead still waits for a planner. Nobody can pick planner, meal coordinator
+or admin.
 
 Later, people ask for another kind or lead role from Settings. On Requests, planners let new
 people in (choosing their kind, with or without the lead role they asked for), turn them
@@ -202,6 +206,8 @@ of other people or reasons.
   or off.
 - **Sign-in:** the providers on the sign-in page (Google, or any OpenID Connect provider such
   as Microsoft Entra ID), with each button's label, icon, style and order.
+  Also **open joining**: whether new people with a team email get straight in, or wait for a
+  planner.
 - **Admins:** add someone by name, or remove an admin. Nobody removes themselves.
 
 ## Slack
