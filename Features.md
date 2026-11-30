@@ -97,6 +97,11 @@ From the account menu, at the top right of every page, along with the theme and 
 - **Subteams:** members and mentors pick their primary subteam and any others they are on.
   Upcoming signups under a subteam they leave move to their primary one. Someone who leads a
   subteam stays on it.
+- **Notifications** (planners, admins and leads): push notifications on this phone or
+  computer, even with the app closed. Turn them on on each device; choose what to hear about:
+  people waiting to join, role requests and shifts short of mentors (planners and admins), or
+  drops on subteams you lead (leads). A test button checks it works. On iPhone and iPad, add
+  OtterSchedule to the Home Screen first (Share → Add to Home Screen) and turn them on there.
 - **Appearance:** light, dark or the device's setting.
 - **On the roster:** the official name, email and roles, to check; a planner fixes mistakes.
 
@@ -218,7 +223,8 @@ of other people or reasons.
   the shift), gets a reminder a few days before the signup deadline with how many people
   whose primary subteam it is have not signed up, and the evening before each meeting day gets that day's headcounts.
 
-Messages never carry reasons, notes or emails.
+Messages never carry reasons, notes or emails. The same events can also come as push
+notifications, which each person turns on in Settings.
 
 ## Accessibility and devices
 

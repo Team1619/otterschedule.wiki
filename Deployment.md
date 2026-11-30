@@ -115,7 +115,9 @@ Test a restore once before the season starts.
 ## Proxy, tunnel and the Host header
 
 The app serves plain HTTP on `127.0.0.1:3000`. Something in front of it must terminate HTTPS
-and forward to it. Two common setups:
+and forward to it. (Browsers also allow push notifications only over HTTPS. The server then
+sends them out to the browsers' push services, so it needs outgoing HTTPS to Google, Mozilla,
+Apple and Microsoft.) Two common setups:
 
 **Caddy** on the same server (gets a certificate automatically):
 
