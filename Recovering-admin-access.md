@@ -11,7 +11,7 @@ On the server, in the folder with `compose.yaml`:
 docker compose exec app npx tsx scripts/make-admin.ts pat.example@example.org
 ```
 
-The address must be on the team's domain (`ROSTER_EMAIL_DOMAIN`).
+The address must be on one of the team's domains (`ROSTER_EMAIL_DOMAIN`).
 
 - **Someone already in the app** becomes an admin. If they were deactivated or waiting for
   approval, they are let in too.

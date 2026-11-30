@@ -22,7 +22,7 @@ Development reads `.env` in the checkout; start from `.env.example`.
 | `BETTER_AUTH_SECRET` | yes | `openssl rand -base64 32`. Changing it signs everyone out |
 | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | no | Google sign-in from the server, until an admin sets up sign-in in the app (see below) |
 | `OIDC_ID`, `OIDC_LABEL`, `OIDC_CLIENT_ID`, `OIDC_CLIENT_SECRET`, `OIDC_DISCOVERY_URL`, `OIDC_TRUST_EMAILS` | no | One OpenID Connect provider from the server, for teams without Google, the same way (see below) |
-| `ROSTER_EMAIL_DOMAIN` | yes | Your team's email domain, e.g. `example.org`. Roster emails must be on it, and only verified addresses on it sign in |
+| `ROSTER_EMAIL_DOMAIN` | yes | Your team's email domain, e.g. `example.org`, or several separated by commas: `team1619.org, up-a-creek.org`. Roster emails must be on one of them, and only verified addresses on them sign in. The sign-in page names them all |
 | `ADMIN_EMAILS` | for the first admin | Comma-separated emails of people who are always admins. Set at least one on a new install; the app cannot remove them |
 | `SLACK_WEBHOOK_PLANNERS` | no | Incoming webhook for the planners' channel, until an admin sets one on Admin → Notifications. Blank turns planner alerts off |
 | `REMINDERS` | no | `off` stops the Slack reminders whatever Admin → Notifications says. Any other value, or none, lets admins turn them on or off |
@@ -35,7 +35,7 @@ Development reads `.env` in the checkout; start from `.env.example`.
 
 People sign in with their team account, through Google or any OpenID Connect provider
 (Microsoft Entra ID, Okta, Keycloak, Authentik and others). No passwords. Whatever the
-provider, only verified addresses on `ROSTER_EMAIL_DOMAIN` that belong to an active person on
+provider, only verified addresses on one of the `ROSTER_EMAIL_DOMAIN` domains that belong to an active person on
 the roster get in; anyone else is told to ask a planner.
 
 Admins set providers up on **Admin → Sign-in**: the button's label, icon and style, the order
@@ -47,7 +47,9 @@ Client secrets are encrypted with `BETTER_AUTH_SECRET`; if that changes, enter t
 
 1. In the [Google Cloud console](https://console.cloud.google.com/), create a project (or use
    your team's), then configure the OAuth consent screen. "Internal" limits it to your
-   Workspace domain, which is what you want.
+   Workspace organization, which is what you want when all your domains are in one
+   organization. If your domains are in separate Google Workspace organizations, choose
+   "External": the app still only lets in verified addresses on your domains.
 2. Create an OAuth client ID of type **Web application**, with the authorized redirect URI
    `https://schedule.example.org/api/auth/callback/google` (your own hostname).
 3. On Admin → Sign-in, add Google with the client ID and secret.
