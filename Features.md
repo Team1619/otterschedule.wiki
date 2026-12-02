@@ -86,6 +86,17 @@ shifts you come to every week, pick a subteam for each, preview, then add. The p
 the dates it skips (full days, which you add by hand) and the weeks that will still break a
 weekly rule. It only adds, never drops, and running it twice adds nothing new.
 
+- **Undo:** right after adding, "Added N shifts" has an Undo button, and Repeat weekly shows
+  your last run while it can still be undone. Undo removes the shifts that run added as if
+  you had never signed up: no drop is recorded and nobody is notified. Shifts you have
+  dropped or signed up for again since stay as they are. Open until the signup deadline.
+- **Stop repeating** (the second tab on Repeat weekly) drops a weekly shift for the rest of
+  the season: tick the shifts you no longer come to, see how many are coming up, preview,
+  then drop them all. It stays open after the deadline (Sign up shows a Stop repeating
+  button then). After the deadline one reason covers all of them, and each subteam's leads
+  get one message listing the dates. The preview warns about shifts it would leave short of
+  mentors.
+
 ## Settings
 
 From the account menu, at the top right of every page, along with the theme and Sign out:
@@ -186,8 +197,9 @@ of other people or reasons.
 ## Planner
 
 - **People and signups:** find anyone by name or subteam and edit their week exactly as they
-  would, including Repeat weekly. An edit that breaks a rule shows a warning naming the rule;
-  saving anyway is recorded with the planner's name.
+  would, including Repeat weekly, its Undo (at any time) and Stop repeating. An edit that
+  breaks a rule shows a warning naming the rule; saving anyway is recorded with the
+  planner's name.
 - **Roster import:** upload or paste the CSV, see every bad line and a preview of the
   changes, then apply. People left out are deactivated, never deleted.
 - **Season settings:** name, dates, signup deadline, rule thresholds and reminder times.
@@ -220,8 +232,8 @@ of other people or reasons.
 - The planners' channel hears when, after the deadline, a mentor's drop leaves a shift short
   of mentors, and when an in-app roster import leaves upcoming shifts short.
 - A subteam's channel hears about drops after the deadline (marked late within 24 hours of
-  the shift), gets a reminder a few days before the signup deadline with how many people
-  whose primary subteam it is have not signed up, and the evening before each meeting day gets that day's headcounts.
+  the shift; Stop repeating sends one message for the whole batch), gets a reminder a few
+  days before the signup deadline with how many people whose primary subteam it is have not signed up, and the evening before each meeting day gets that day's headcounts.
 
 Messages never carry reasons, notes or emails. The same events can also come as push
 notifications, which each person turns on in Settings.
