@@ -107,6 +107,12 @@ From the account menu, at the top right of every page, along with the theme and 
   picture comes from the sign-in provider (Google) when there is one, and can be replaced or
   removed; a removed picture is not brought back. Pictures and pronouns show next to names in
   the app, only to people signed in.
+- **Crop and straighten:** choosing a picture (here, during onboarding, or in Admin → People)
+  opens an editor first, full screen on phones: drag, pinch, scroll or use the arrow keys to
+  move and zoom, a slider straightens by up to 45° either way, and buttons turn by 90°. The
+  round preview shows the avatar as it will look. **Use this picture** uploads a 512 px
+  square; **Cancel** keeps the current picture. Phone photos come in the right way up.
+  Without JavaScript the plain upload still works.
 - **Subteams:** members and mentors pick their primary subteam and any others they are on.
   Upcoming signups under a subteam they leave move to their primary one. Someone who leads a
   subteam stays on it.
@@ -159,6 +165,10 @@ the shifts short of mentors.
 - **Member gaps:** upcoming shifts where a subteam is below its member minimum.
 - **Days without the lead:** meeting days where neither a subteam's lead nor its assistant
   lead is signed up, for the subteams you can open on My subteam.
+- The three gap lists are grouped by week, each week with its count and a link that opens
+  Coverage at that week. The next four weeks show; **Show all** opens the rest. Member gaps
+  and Days without the lead follow the subteam filter; Mentor gaps always cover every shift,
+  as the mentor minimum is per shift.
 - A shift's **roster**: names by subteam, each marked member or mentor, plus running late,
   who dropped and why, according to the viewer's role.
 - **Sign up where you find a shift:** a shift's page has **Sign up for this shift** (or
