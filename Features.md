@@ -59,7 +59,9 @@ cancel, reopen or reset one shift on its own.
 
 ## Sign up
 
-One week at a time, on a phone or a laptop.
+One week at a time, on a phone or a laptop. The arrows step a week; tapping the week's
+dates opens a picker to jump to any week of the season, with the days you are signed up for
+marked.
 
 - Each day lists its shifts with times and meals. Days with no shifts because of a
   competition say so by name.
@@ -128,11 +130,11 @@ season stands (how long until signups close, week n of the season, or that it is
 - **This week:** Monday to Sunday, the days you come in, and whether the week meets your
   weekly minimum. Before the season, how many shifts you have and which weeks fall short.
 - **Needs attention**, from what each role already sees elsewhere: shifts short of mentors
-  (mentors, leads, planners, admins), members of your subteam who have not signed up
+  (mentors, leads, planners, admins; a mentor can sign up for one right there), members of your subteam who have not signed up
   (leads and the subteam's mentors), requests waiting and calendar changes not applied
   (planners, admins), and your own role request.
 - **Next meals** (meal coordinators): the next meals' headcounts and who is providing them.
-- **Calendar link for parents** (members).
+- **My calendar** (members and mentors): your shifts in your own calendar app.
 
 ## Calendar
 
@@ -146,7 +148,8 @@ The calendar never shows coverage; that lives on Coverage.
 
 ## Coverage
 
-One week at a time, with a subteam filter.
+One week at a time, with a subteam filter and a **Needs mentors** filter that shows only
+the shifts short of mentors.
 
 - Each shift shows its mentors, members and total. The **mentor seats** show how many of the
   required mentor places are filled, and a shift below the minimum is flagged.
@@ -158,6 +161,11 @@ One week at a time, with a subteam filter.
   lead is signed up, for the subteams you can open on My subteam.
 - A shift's **roster**: names by subteam, each marked member or mentor, plus running late,
   who dropped and why, according to the viewer's role.
+- **Sign up where you find a shift:** a shift's page has **Sign up for this shift** (or
+  **Change or drop** when you are on it, which opens Sign up at that shift), and mentors get a
+  one-tap **Sign up** on each shift short of mentors in the week. It follows the same rules
+  as Sign up. A snackbar then offers **Undo** for 10 minutes, which takes the signup back
+  with no drop recorded.
 
 ## My subteam
 
@@ -167,7 +175,8 @@ For a subteam's leads, its mentors and planners:
   the deadline.
 - **Below the weekly minimum:** members whose primary subteam it is, with upcoming weeks that
   break a weekly rule, and how many.
-- **Subteam calendar link:** a feed of who from the subteam is signed up for each shift.
+- **Subteam calendar link:** a feed of who from the subteam is signed up for each shift,
+  with the same add buttons as My calendar.
 - **CSV export** of the subteam's signups.
 - **Skills** (subteams with required skills): upcoming shifts where nobody signed up holds a
   required skill, and an import for the sign-off chart (a CSV with one column per skill).
@@ -184,14 +193,18 @@ page. Leave it blank for "nobody yet".
 
 ## Calendar feeds
 
-- **Parent calendar link:** each member can make a private iCal link to their own shifts for
-  their parents to subscribe to in Google Calendar or on a phone. Drops and cancellations
-  update it. Resetting it makes a new link and the old one stops working. A planner can turn
-  it off.
+- **My calendar:** every member and mentor can make a private iCal link to their own shifts
+  (from Home or Settings). **Add to Google Calendar** opens Google Calendar's "Add this
+  calendar?" prompt; **Apple Calendar, Outlook or other app** opens the device's calendar
+  app; the link can also be copied and added by hand. Google Calendar's phone app can't add a
+  calendar from a link, so adding it on a computer is easiest; it then shows on the phone
+  too. Members can share their link with their parents. Drops and cancellations update it,
+  though Google can take up to a day to catch up. Resetting it makes a new link and the old
+  one stops working. A planner can turn it off.
 - **Subteam feed:** per subteam, made or reset by its leads, its mentors or planners, listing
   who from the subteam is signed up for each shift.
 
-Feeds are long random URLs. The parent feed carries shift times and the subteam, never names
+Feeds are long random URLs. A personal feed carries shift times and the subteam, never names
 of other people or reasons.
 
 ## Planner
