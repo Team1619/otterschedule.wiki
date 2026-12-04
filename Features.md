@@ -241,7 +241,10 @@ of other people or reasons.
   deactivated. Open someone to change anything: names, pronouns, email, picture, member,
   mentor or volunteer, the planner, meal coordinator and admin roles, subteams and lead
   roles; deactivate or reactivate them, sign them out everywhere, or turn off their calendar
-  link.
+  link. **Delete for good** removes someone who should never have been there (a service
+  account that signed in by mistake, a duplicate). It works only for someone with no
+  signups and who never signed anyone else up, who isn't you and isn't in `ADMIN_EMAILS`;
+  anyone else is deactivated instead, which keeps their history.
 - **Team:** number, name, brand color and logo. The color generates the app's whole color
   scheme; the logo (with an optional dark-mode version and a square icon) shows on the sign-in
   page, at the top of every page and in the browser tab.
