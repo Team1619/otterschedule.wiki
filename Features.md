@@ -209,8 +209,9 @@ page. Leave it blank for "nobody yet".
   app; the link can also be copied and added by hand. Add it to Google Calendar on a
   computer: Google's phone app shows the prompt but doesn't add the calendar. To see it on a
   phone, open the Google Calendar app → Settings → the calendar's name → turn on **Sync**.
-  The calendar is named after the team (for example "Team 1619 shifts"); one added before
-  v0.2.0 may be named after its link and can be renamed in Google Calendar. Members can share their link with their parents. Drops and cancellations update it,
+  Google names the calendar after its link; to give it a better name, open its settings in
+  Google Calendar and rename it. Members can share their link with their parents. Drops and
+  cancellations update it,
   though Google can take up to a day to catch up. Resetting it makes a new link and the old
   one stops working. A planner can turn it off.
 - **Subteam feed:** per subteam, made or reset by its leads, its mentors or planners, listing
