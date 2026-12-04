@@ -245,15 +245,104 @@ The CSV is real member data. Delete it from the server after importing.
 
 ## Slack
 
-- **Planners' channel:** set on Admin → Notifications (until then, `SLACK_WEBHOOK_PLANNERS`
-  in `.env`). Gets an alert when, after the
-  signup deadline, a mentor's drop leaves a shift below the mentor minimum, and when an
-  in-app roster import leaves upcoming shifts short of mentors.
-- **Each subteam's channel:** an incoming webhook entered on Planner → Subteams, with a
-  "send a test message" button. Gets drops after the deadline, the signup reminder and the
-  day-before headcounts. Without a webhook, the subteam gets no reminders and its drop
-  messages go to the planners' channel instead.
+OtterSchedule posts to Slack through **incoming webhooks**: a private link per channel that
+lets the app post a message there. It needs no bot token, no scopes and no Slack admin
+settings beyond installing one app. Slack is optional; without it, the same events can still
+come as push notifications.
 
-Slack channels include members, so messages name who dropped and which shift, never a reason
-or a note. Only `https://hooks.slack.com` addresses are accepted. The subteam webhooks are
-stored in the database, so treat backups as sensitive.
+### What goes where
+
+| Channel | Set on | Gets |
+| --- | --- | --- |
+| The planners' channel (one) | Admin → Notifications (until then, `SLACK_WEBHOOK_PLANNERS` in `.env`) | After the signup deadline, a mentor's drop that leaves a shift below the mentor minimum; an in-app roster import that leaves upcoming shifts short of mentors |
+| Each subteam's channel (optional, one each) | Planner → Subteams | Drops after the deadline; the signup reminder a few days before the deadline; the evening-before headcounts for each meeting day |
+
+A subteam without a webhook gets no reminders, and its drop messages go to the planners'
+channel instead. Two subteams can share a channel: give both the same link.
+
+Slack channels include members, so messages name who dropped and which shift, never a reason,
+a note or an email.
+
+### 1. Make the channels
+
+In Slack, make the channels first, for example `#planners` (private is fine) and
+`#fab-shifts`, `#cad-shifts` for subteams. For a **private** channel, the person doing the
+setup must be in it, or Slack won't offer it in step 3.
+
+### 2. Create one Slack app for the team
+
+You need this once per Slack workspace; every channel's link comes from the same app.
+
+1. Go to [api.slack.com/apps](https://api.slack.com/apps) and sign in to your team's
+   workspace.
+2. **Create New App** → **From scratch**. Name it `OtterSchedule` (this is the name messages
+   are posted under) and pick your team's workspace. **Create App**.
+3. Optional, so messages look like they come from the team: **Basic Information** →
+   **Display Information**: add the team logo as the app icon and a short description, then
+   **Save Changes**.
+4. In the sidebar, **Incoming Webhooks** → turn **Activate Incoming Webhooks** on.
+
+If your workspace requires admin approval for apps, Slack asks you to request the install
+instead; a workspace admin approves it, then carry on with step 3.
+
+### 3. Add a webhook for each channel
+
+Still on **Incoming Webhooks**:
+
+1. **Add New Webhook to Workspace** (Slack may label it **Add New Webhook**).
+2. Pick the channel, then **Allow** (or **Authorize**).
+3. Back on the page, under **Webhook URLs for Your Workspace**, copy the new link. It looks like
+   `https://hooks.slack.com/services/T…/B…/…`.
+
+Repeat for each channel. Each link posts to one channel only.
+
+**Treat each link like a password.** Anyone with it can post to that channel. Don't paste it
+in chat, an issue or a commit; Slack revokes links it finds in public places. OtterSchedule
+never shows a saved link again and never logs it.
+
+### 4. Paste the links into OtterSchedule
+
+- **Planners' channel:** Admin → Notifications → paste the link into **Planners' Slack
+  webhook** → **Save** → **Send a test message**.
+- **Each subteam:** Planner → Subteams → open the subteam → **Slack channel** (its name
+  without the #, e.g. `fab`, shown in the app) and **Slack incoming webhook URL** → **Save** →
+  **Send a test message**.
+
+**Send a test message** appears once a webhook is saved. A saved link shows as "A webhook is
+set. Leave blank to keep it."; paste a new one to replace it, or tick **Remove the webhook**.
+
+The test says "Test message sent." when Slack took it. "Slack did not accept the message.
+Check the webhook." means the link was wrong or has stopped working (see below). Only
+`https://hooks.slack.com/services/…` links are accepted.
+
+### 5. Turn on the reminders
+
+Reminders go to subteam channels only:
+
+- Admin → Notifications: Slack reminders on (`REMINDERS=off` in `.env` stops them whatever
+  this says).
+- Planner → Season settings: **Send at** (default 6 pm, team time) and **Signup reminder,
+  days before the deadline** (default three).
+
+The app checks every 10 minutes and records each reminder it sends, so a restart never
+repeats one. See [[Deployment#slack-reminders]].
+
+### When messages stop
+
+A failed post never blocks or undoes anything in the app; it is only logged:
+
+```bash
+docker compose logs app | grep "Slack:"
+```
+
+| Log line | Meaning | Fix |
+| --- | --- | --- |
+| `Slack: post failed: Slack responded 404` or `403` | The channel was deleted or made off-limits, or the webhook or app was removed | Make a new webhook (step 3) and paste it in again |
+| `Slack: post failed: Slack responded 410` | The channel was archived | Unarchive it, or make a webhook for another channel |
+| `Slack: post failed: The operation was aborted due to timeout` | Slack didn't answer within 5 seconds | Usually passes; check the server can reach `hooks.slack.com` if it keeps happening |
+| `Slack: webhook URL is not a Slack incoming webhook; not sent.` | A link that isn't `https://hooks.slack.com/services/…` | Paste the link from step 3 |
+
+To move a subteam to another channel, add a webhook for the new channel and paste it over the
+old one. Removing the app from the workspace turns off every link at once.
+
+The subteam webhooks are stored in the database, so treat backups as sensitive.
