@@ -206,9 +206,11 @@ page. Leave it blank for "nobody yet".
 - **My calendar:** every member and mentor can make a private iCal link to their own shifts
   (from Home or Settings). **Add to Google Calendar** opens Google Calendar's "Add this
   calendar?" prompt; **Apple Calendar, Outlook or other app** opens the device's calendar
-  app; the link can also be copied and added by hand. Google Calendar's phone app can't add a
-  calendar from a link, so adding it on a computer is easiest; it then shows on the phone
-  too. Members can share their link with their parents. Drops and cancellations update it,
+  app; the link can also be copied and added by hand. Add it to Google Calendar on a
+  computer: Google's phone app shows the prompt but doesn't add the calendar. To see it on a
+  phone, open the Google Calendar app → Settings → the calendar's name → turn on **Sync**.
+  The calendar is named after the team (for example "Team 1619 shifts"); one added before
+  v0.2.0 may be named after its link and can be renamed in Google Calendar. Members can share their link with their parents. Drops and cancellations update it,
   though Google can take up to a day to catch up. Resetting it makes a new link and the old
   one stops working. A planner can turn it off.
 - **Subteam feed:** per subteam, made or reset by its leads, its mentors or planners, listing
